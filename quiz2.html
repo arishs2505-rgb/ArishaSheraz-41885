@@ -1,51 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   
     <title>Quiz 2</title>
-    <link rel="stylesheet" href="style1.css">
-
+    <link rel="stylesheet" href="style2.css">
 </head>
 <body>
-    <h1>This is my shopping cart</h1>
-    <h3>Availbale products are: </h3>
 
+    <h1>Shopping Cart Quiz 2</h1>
 
+    <div class="headings">
+        <h2>Available products:</h2>
+        <ul>
+            <li>Laptop Bag - Rs. 200
+                <button onclick="addItem('Laptop Bag', 200)">Add</button>
+            </li>
+            <li>Headphones - Rs. 1500
+                <button onclick="addItem('Headphones', 1500)">Add</button>
+            </li>
+            <li>Computer Mouse - Rs. 800
+                <button onclick="addItem('Computer Mouse', 800)">Add</button>
+            </li>
+        </ul>
+    </div>
 
-<div class="box">
-  <h2>Choose from: </h2>
+    <div class="headings">
+        <h2>Your cart</h2>
+        <ul id="cartList"></ul>
+        <p id="total">Total: Rs. 0</p>
+    </div>
 
-  <input type="text" id="taskInput" placeholder="Laptop Bag">
-  <button id="addBtn" onclick="addCard()">Add: Price is 2000</button>
+    <script>
+        let cart = [];
 
-  <input type="text" id="taskInput" placeholder="Headphones">
-  <button id="addBtn" onclick="addcard()">Add: Price is 1500</button>
+        function addItem(ProductName, Productprice) {
+            cart.push({ name: ProductName, price: Productprice });
+            showCart();
+        }
 
+        function removeItem(index) {
+            let newCart = [];
 
-  <input type="text" id="taskInput" placeholder="Computer Mouse">
-  <button id="addBtn" onclick="addCard()">Add:  Price is 800</button>
+            for (let i = 0; i < cart.length; i++) {
+                if (i !== index) {
+                    newCart.push(cart[i]);
+                }
+            }
 
+            cart = newCart;
+            showCart();
+        }
 
+        function showCart() {
+            let html = "";
+            let total = 0;
 
+            for (let i = 0; i < cart.length; i++) {
+                html += "<li>" + cart[i].name + " - Rs. " + cart[i].price +
+                        " <button onclick='removeItem(" + i + ")'>Remove</button></li>";
+                total = total + cart[i].price;
+            }
 
+            if (cart.length === 0) {
+                html = "<li>Your cart is empty!</li>";
+            }
 
-  <ul id="taskList"></ul>
-</div>
+            document.getElementById("cartList").innerHTML = html;
+            document.getElementById("total").innerHTML = "Total: Rs. " + total;
+        }
 
-<script>
-  function addCard() {
-    let addCard = document.getElementById("taskInput").value;
+        showCart();
+    </script>
 
-    if (card == "") {
-      alert("Please enter a product!");
-    } else {
-      document.getElementById("Cardlist").innerHTML +=
-        "<li>" + card + " <button class='deleteButton' onclick='this.parentElement.remove()'>Delete</button></li>";
-
-      document.getElementById("taskInput").value = ""; 
-    }
-  }
-</script>
-
-</body>
+</body
 </html>
