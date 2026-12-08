@@ -1,0 +1,12 @@
+body { font-family: fantasy; background: bisque; padding-top: 40px; }
+
+    .box { background: beige; padding: 25px; border-radius: 12px; width: 350px; text-align: center; color: darkslategrey; font-family: fantasy; }
+
+    input { padding: 10px; width: 62%; font-size: 16px; border: 1px solid teal; border-radius: 6px; font-family: fantasy; color: darkslategrey; }
+
+    button { padding: 10px 14px; font-size: 16px; background: teal; color: white; border: none; border-radius: 8px; font-family: fantasy; }
+    button:hover { background: grey; }
+
+    ul { list-style: none; padding: 0; }
+    li { background: white; padding: 8px; margin: 8px 0; border: 1px solid teal; border-radius: 6px; }
+    .deleteButton { margin-left: 10px; padding: 5px 10px; font-size: 14px; }
