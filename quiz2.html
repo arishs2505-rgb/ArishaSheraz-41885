@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Quiz 2</title>
+    <link rel="stylesheet" href="style1.css">
+
+</head>
+<body>
+    <h1>This is my shopping cart</h1>
+    <h3>Availbale products are: </h3>
+
+
+
+<div class="box">
+  <h2>Choose from: </h2>
+
+  <input type="text" id="taskInput" placeholder="Laptop Bag">
+  <button id="addBtn" onclick="addCard()">Add: Price is 2000</button>
+
+  <input type="text" id="taskInput" placeholder="Headphones">
+  <button id="addBtn" onclick="addcard()">Add: Price is 1500</button>
+
+
+  <input type="text" id="taskInput" placeholder="Computer Mouse">
+  <button id="addBtn" onclick="addCard()">Add:  Price is 800</button>
+
+
+
+
+
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+  function addCard() {
+    let addCard = document.getElementById("taskInput").value;
+
+    if (card == "") {
+      alert("Please enter a task!");
+    } else {
+      document.getElementById("Cardlist").innerHTML +=
+        "<li>" + card + " <button class='deleteButton' onclick='this.parentElement.remove()'>Delete</button></li>";
+
+      document.getElementById("taskInput").value = ""; 
+    }
+  }
+</script>
+
+</body>
+</html>
